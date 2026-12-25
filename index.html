@@ -10,39 +10,70 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top"><div>
-<h1>Kit for repair</h1>
-<p>Tag it, snap it, send it</p>
+<a class="back" id="back" href="./" hidden>&lsaquo; Back</a>
+<h1 id="title">Kit for repair</h1>
+<p id="sub">What are you doing?</p>
 </div></header>
 <main class="wrap">
-<p class="loading" id="loading">Loading the form…</p>
+<nav class="menu" id="menu" hidden>
+<a class="go go--repair" href="?job=repair"><b>Kit needs repair</b><span>Tag it, snap it, send it</span></a>
+<a class="go go--collected" href="?job=collected"><b>Kit collected</b><span>It&rsquo;s been picked up</span></a>
+<a class="go go--returned" href="?job=returned"><b>Kit returned</b><span>It&rsquo;s back on site</span></a>
+</nav>
+<p class="loading" id="loading" hidden>Loading the form…</p>
 <div id="kit">
-<script src="https://www.cognitoforms.com/f/seamless.js" data-key="6GHEb3VQH0GQlLwIBJhVcg" data-form="157"></script>
+<script>
+// Which button was pressed? Each one is its own Cognito form.
+var JOBS = {
+  repair:    { form: 157, page: 'KitForRepair', title: 'Kit needs repair', sub: 'Tag it, snap it, send it' },
+  collected: { form: 159, page: 'KitCollected', title: 'Kit collected',    sub: 'Tick it, snap it, send it' },
+  returned:  { form: 160, page: 'KitReturned',  title: 'Kit returned',     sub: 'Tick it, snap it, send it' }
+};
+var key = new URLSearchParams(location.search).get('job');
+var job = Object.prototype.hasOwnProperty.call(JOBS, key) ? JOBS[key] : null;
+if (job) {
+  document.getElementById('title').textContent = job.title;
+  document.getElementById('sub').textContent = job.sub;
+  document.title = job.title;
+  document.getElementById('back').hidden = false;
+  document.getElementById('loading').hidden = false;
+  document.write('<script src="https://www.cognitoforms.com/f/seamless.js" data-key="6GHEb3VQH0GQlLwIBJhVcg" data-form="' + job.form + '"><\/script>');
+} else {
+  document.getElementById('menu').hidden = false;
+}
+</script>
 </div>
 <button class="another" id="another" type="button" hidden>Send another one</button>
+<a class="home" id="home" href="./" hidden>Back to the start</a>
 <button class="renew" id="renew" type="button" hidden>Get a new number</button>
-<p class="help" id="help">Form not showing? <a href="https://www.cognitoforms.com/StNicholasCourtForms/KitForRepair">Open the plain version</a></p>
+<p class="help" id="help" hidden>Form not showing? <a id="plain" href="#">Open the plain version</a></p>
 </main>
 <script>
 (function () {
+  if (!job) return;
   var kit = document.getElementById('kit');
+  var help = document.getElementById('help');
+  document.getElementById('plain').href = 'https://www.cognitoforms.com/StNicholasCourtForms/' + job.page;
+  help.hidden = false;
   function check() {
     var form = kit.querySelector('.cog-field');
     var done = kit.querySelector('.cog-confirmation');
     if (form || done) {
       document.getElementById('loading').hidden = true;
-      document.getElementById('help').hidden = true;
+      help.hidden = true;
     }
     document.getElementById('another').hidden = !done;
-    // Someone else used this tag number first (Cognito question 7 shows an error).
-    document.getElementById('renew').hidden = !kit.querySelector('.cog-field--7.is-error');
+    document.getElementById('home').hidden = !done;
+    // Someone else used this tag number first (question 7 on the repair form shows an error).
+    document.getElementById('renew').hidden = !kit.querySelector('.cog-157 .cog-field--7.is-error');
   }
   new MutationObserver(check).observe(kit, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   check();
-  // A fresh load is what fetches the next tag number.
+  // A fresh load fetches the next tag number and an up-to-date tick list.
   document.getElementById('another').onclick = document.getElementById('renew').onclick = function () { location.reload(); };
 })();
 </script>
