@@ -39,7 +39,8 @@ body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,-a
 #kit .cog-field--7 .cog-choice-option,#kit .cog-field--7 .cog-choice-option>div,#kit .cog-field--7 .cog-picker{display:block!important;width:100%!important;text-align:center!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important;color:#fff!important;font:800 88px/1.05 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important}
 #kit .cog-field--7::after{content:"Then tie it to the kit";display:block;font-size:16px;margin-top:4px}
 #kit .cog-field--7.is-error::after{display:none}
-#kit .cog-field--7 .cog-error{background:#fff!important;color:var(--red-dark)!important;font-size:17px!important;font-weight:600!important;border-radius:12px!important;padding:12px!important;margin-top:8px!important}
+#kit .cog-field--7.is-error::before{position:static!important;opacity:1!important;background:#fff!important}
+
 
 /* Photo questions */
 #kit .cog-file .el-upload,#kit .cog-file .el-upload-dragger{display:block!important;width:100%!important;height:auto!important;padding:0!important;border:0!important;background:transparent!important}
@@ -60,3 +61,15 @@ body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,-a
 #kit button:focus-visible,.another:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
 #kit .cog-confirmation{font-size:20px!important;text-align:center!important;padding:32px 0 0!important}
 .el-select-dropdown.cog-cognito .el-select-dropdown__item{font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;padding-top:11px!important;padding-bottom:11px!important;height:auto!important}
+
+/* Name box on phones, and photo button backing */
+#kit select.el-input__inner{width:100%!important;min-height:54px!important;height:auto!important;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:12px 40px 12px 14px!important}
+#kit select.el-input__inner:focus{border-color:var(--ink)!important;box-shadow:0 0 0 2px var(--ink)!important;outline:0!important}
+#kit .cog-picker.cog-select{padding-top:0!important}
+#kit .cog-file .el-upload-dragger>div{padding:0!important;border:0!important;background:transparent!important}
+#kit .cog-upload__upload-button .cog-button__text{gap:6px!important}
+
+/* Warnings */
+#kit .cog-error-message{font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;padding:10px 14px!important;margin-top:8px!important;border-radius:10px!important;background:var(--red-dark)!important;color:#fff!important}
+#kit .cog-field--7 .cog-error-message{background:#fff!important;color:var(--red-dark)!important;font-size:17px!important}
+.renew{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;min-height:60px;border:3px solid #fff;border-radius:14px;background:var(--ink);color:#fff;font:700 19px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;z-index:10}

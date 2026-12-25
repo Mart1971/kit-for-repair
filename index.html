@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top"><div>
@@ -23,6 +23,7 @@
 <script src="https://www.cognitoforms.com/f/seamless.js" data-key="6GHEb3VQH0GQlLwIBJhVcg" data-form="157"></script>
 </div>
 <button class="another" id="another" type="button" hidden>Send another one</button>
+<button class="renew" id="renew" type="button" hidden>Get a new number</button>
 <p class="help" id="help">Form not showing? <a href="https://www.cognitoforms.com/StNicholasCourtForms/KitForRepair">Open the plain version</a></p>
 </main>
 <script>
@@ -36,11 +37,13 @@
       document.getElementById('help').hidden = true;
     }
     document.getElementById('another').hidden = !done;
+    // Someone else used this tag number first (Cognito question 7 shows an error).
+    document.getElementById('renew').hidden = !kit.querySelector('.cog-field--7.is-error');
   }
-  new MutationObserver(check).observe(kit, { childList: true, subtree: true });
+  new MutationObserver(check).observe(kit, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   check();
   // A fresh load is what fetches the next tag number.
-  document.getElementById('another').onclick = function () { location.reload(); };
+  document.getElementById('another').onclick = document.getElementById('renew').onclick = function () { location.reload(); };
 })();
 </script>
 </body>
