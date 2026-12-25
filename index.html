@@ -20,18 +20,18 @@
 </div></header>
 <main class="wrap">
 <nav class="menu" id="menu" hidden>
-<a class="go go--repair" href="?job=repair"><b>Kit needs repair</b><span>Tag it, snap it, send it</span></a>
-<a class="go go--collected" href="?job=collected"><b>Kit collected</b><span>It&rsquo;s been picked up</span></a>
-<a class="go go--returned" href="?job=returned"><b>Kit returned</b><span>It&rsquo;s back on site</span></a>
+<a class="go go--repair" href="?job=repair"><b>To go for repair</b><span>Tag it, snap it, send it</span></a>
+<a class="go go--collected" href="?job=collected"><b>Being collected</b><span>It&rsquo;s been picked up</span></a>
+<a class="go go--returned" href="?job=returned"><b>Being returned</b><span>It&rsquo;s back on site</span></a>
 </nav>
 <p class="loading" id="loading" hidden>Loading the form…</p>
 <div id="kit">
 <script>
 // Which button was pressed? Each one is its own Cognito form.
 var JOBS = {
-  repair:    { form: 157, page: 'KitForRepair', title: 'Kit needs repair', sub: 'Tag it, snap it, send it' },
-  collected: { form: 159, page: 'KitCollected', title: 'Kit collected',    sub: 'Tick it, snap it, send it' },
-  returned:  { form: 160, page: 'KitReturned',  title: 'Kit returned',     sub: 'Tick it, snap it, send it' }
+  repair:    { form: 157, page: 'KitForRepair', title: 'To go for repair', sub: 'Tag it, snap it, send it' },
+  collected: { form: 159, page: 'KitCollected', title: 'Being collected',    sub: 'Tick it, snap it, send it' },
+  returned:  { form: 160, page: 'KitReturned',  title: 'Being returned',     sub: 'Tick it, snap it, send it' }
 };
 var key = new URLSearchParams(location.search).get('job');
 var job = Object.prototype.hasOwnProperty.call(JOBS, key) ? JOBS[key] : null;
