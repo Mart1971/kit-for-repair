@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2122">
+<meta name="apple-mobile-web-app-title" content="Kit for Repair">
+<title>Kit for Repair</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div>
+<h1>Kit for repair</h1>
+<p>Tag it, snap it, send it</p>
+</div></header>
+<main class="wrap">
+<p class="loading" id="loading">Loading the form…</p>
+<div id="kit">
+<script src="https://www.cognitoforms.com/f/seamless.js" data-key="6GHEb3VQH0GQlLwIBJhVcg" data-form="157"></script>
+</div>
+<button class="another" id="another" type="button" hidden>Send another one</button>
+<p class="help" id="help">Form not showing? <a href="https://www.cognitoforms.com/StNicholasCourtForms/KitForRepair">Open the plain version</a></p>
+</main>
+<script>
+(function () {
+  var kit = document.getElementById('kit');
+  function check() {
+    var form = kit.querySelector('.cog-field');
+    var done = kit.querySelector('.cog-confirmation');
+    if (form || done) {
+      document.getElementById('loading').hidden = true;
+      document.getElementById('help').hidden = true;
+    }
+    document.getElementById('another').hidden = !done;
+  }
+  new MutationObserver(check).observe(kit, { childList: true, subtree: true });
+  check();
+  // A fresh load is what fetches the next tag number.
+  document.getElementById('another').onclick = function () { location.reload(); };
+})();
+</script>
+</body>
+</html>

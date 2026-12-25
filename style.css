@@ -1,0 +1,62 @@
+:root{--red:#b3141d;--red-dark:#8c0f17;--ink:#1f2122;--mid:#5c6164;--line:#b9bdbf;--page:#e9ebec;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{background:var(--ink);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 20px}
+.top div,.wrap{max-width:560px;margin:0 auto}
+.top h1{font-size:26px;line-height:1.2;margin:0;font-weight:700}
+.top p{margin:4px 0 0;color:#cfd3d5}
+.wrap{background:#fff;padding:24px 20px 32px;min-height:70vh}
+[hidden]{display:none!important}
+.loading{color:var(--mid);text-align:center;padding:48px 0}
+.help{color:var(--mid);font-size:15px;text-align:center;margin:32px 0 0}
+.help a{color:var(--red-dark)}
+.another{display:block;width:100%;min-height:60px;margin-top:24px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 19px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+
+/* ---- Cognito form. Numbers in .cog-field--N are Cognito's own question ids. ---- */
+#kit .cog-cognito{--primary:var(--red);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;background:transparent!important;max-width:none!important;color:var(--ink)}
+#kit .cog-form__container,#kit .cog-form__content{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:transparent!important;max-width:none!important}
+#kit .cog-header{display:none!important}
+#kit .cog-field{margin:0 0 24px!important;padding:0!important;width:100%!important;max-width:none!important;flex:1 1 100%!important}
+#kit .cog-row{margin:0!important}
+#kit .cog-label{font:600 18px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--ink)!important;margin:0 0 8px!important;padding:0!important}
+#kit .cog-asterisk{color:var(--red)!important}
+#kit .cog-helptext,#kit .cog-helptext p,#kit .cog-helptext em{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:var(--mid)!important}
+#kit .cog-helptext{margin-top:8px!important}
+#kit .cog-helptext p{margin:0!important}
+#kit .el-input,#kit .el-textarea,#kit .cog-picker,#kit .el-select{width:100%!important;max-width:none!important}
+#kit input.el-input__inner,#kit textarea.el-textarea__inner{width:100%!important;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--ink)!important;background:#fff!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:12px 14px!important;height:auto!important}
+#kit input.el-input__inner{min-height:54px!important}
+#kit textarea.el-textarea__inner{min-height:110px!important;resize:vertical!important}
+#kit input.el-input__inner:focus,#kit textarea.el-textarea__inner:focus{border-color:var(--ink)!important;box-shadow:0 0 0 2px var(--ink)!important;outline:0!important}
+
+/* Tag number: Cognito question 7 */
+#kit .cog-field--7{background:var(--red)!important;color:#fff!important;border-radius:20px!important;padding:16px 20px 20px!important;text-align:center!important}
+#kit .cog-field--7::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;margin:0 auto 10px}
+#kit .cog-field--7 .cog-label{font-size:0!important;margin:0!important;color:#fff!important}
+#kit .cog-field--7 .cog-label::before{content:"Write this on the red tag";font-size:18px;line-height:1.3}
+#kit .cog-field--7 .cog-label *{font-size:0!important}
+#kit .cog-field--7 .cog-choice-option,#kit .cog-field--7 .cog-choice-option>div,#kit .cog-field--7 .cog-picker{display:block!important;width:100%!important;text-align:center!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important;color:#fff!important;font:800 88px/1.05 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important}
+#kit .cog-field--7::after{content:"Then tie it to the kit";display:block;font-size:16px;margin-top:4px}
+#kit .cog-field--7.is-error::after{display:none}
+#kit .cog-field--7 .cog-error{background:#fff!important;color:var(--red-dark)!important;font-size:17px!important;font-weight:600!important;border-radius:12px!important;padding:12px!important;margin-top:8px!important}
+
+/* Photo questions */
+#kit .cog-file .el-upload,#kit .cog-file .el-upload-dragger{display:block!important;width:100%!important;height:auto!important;padding:0!important;border:0!important;background:transparent!important}
+#kit .cog-file .cog-upload,#kit .cog-file .cog-input{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#kit .cog-upload__drag-text{display:none!important}
+#kit .cog-upload__upload-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:64px!important;margin:0!important;border:2px solid var(--red)!important;border-radius:12px!important;background:#fff!important;color:var(--red-dark)!important}
+#kit .cog-upload__upload-button:hover,#kit .cog-upload__upload-button:focus{background:#fbeeee!important}
+#kit .cog-upload__upload-button .cog-button__text{font-size:0!important;display:flex!important;align-items:center;gap:12px;color:inherit!important}
+#kit .cog-upload__upload-button .cog-button__text::before{content:"";width:28px;height:28px;background:currentColor;-webkit-mask:var(--cam) center/contain no-repeat;mask:var(--cam) center/contain no-repeat}
+#kit .cog-upload__upload-button .cog-button__text::after{content:"Add photo";font:700 18px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#kit{--cam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E")}
+
+/* Send, errors, thank you */
+#kit .cog-page__navigation{margin:8px 0 0!important;padding:0!important}
+#kit .cog-button--submit{display:block!important;width:100%!important;min-height:64px!important;margin:0!important;border:0!important;border-radius:12px!important;background:var(--red)!important;color:#fff!important}
+#kit .cog-button--submit:hover,#kit .cog-button--submit:focus{background:var(--red-dark)!important}
+#kit .cog-button--submit .cog-button__text{font:700 21px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:#fff!important}
+#kit button:focus-visible,.another:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+#kit .cog-confirmation{font-size:20px!important;text-align:center!important;padding:32px 0 0!important}
+.el-select-dropdown.cog-cognito .el-select-dropdown__item{font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;padding-top:11px!important;padding-bottom:11px!important;height:auto!important}
