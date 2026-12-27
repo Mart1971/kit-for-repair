@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top"><div>
@@ -24,6 +24,31 @@
 <a class="go go--collected" href="?job=collected"><b>Being collected</b><span>It&rsquo;s being taken</span></a>
 <a class="go go--returned" href="?job=returned"><b>Being returned</b><span>It&rsquo;s come back</span></a>
 </nav>
+<details class="how" id="how" hidden>
+<summary>How it works</summary>
+<div class="how__body">
+<h2 class="how--repair">To go for repair</h2>
+<ol>
+<li>Write the number it gives you on a red tag and fix it to the kit.</li>
+<li>Fill in what it is and what&rsquo;s wrong, and add the photos.</li>
+<li>Press Send. Martin will sort the rest.</li>
+</ol>
+<h2 class="how--collected">Being collected</h2>
+<ol>
+<li>Tick it off the list and take a photo.</li>
+<li>Press Send once it&rsquo;s on the van.</li>
+</ol>
+<p><b>Already gone and nobody saw it go?</b> Tick the box to say so. No photo needed.</p>
+<h2 class="how--returned">Being returned</h2>
+<ol>
+<li>Tick it off the list, take a photo and say where you&rsquo;ve put it.</li>
+<li>Press Send, then cut the red tag off and bin it.</li>
+</ol>
+<p><b>Tag missing, or not sure which job it is?</b> Tick the box to say so, send the photos and leave any tag on.</p>
+<p><b>Not on the list?</b> It may have gone away before we started using this. Just tell Martin.</p>
+<p class="how__end">If it&rsquo;s not on here, it won&rsquo;t get chased. And please leave the pen in the box!</p>
+</div>
+</details>
 <p class="loading" id="loading" hidden>Loading the form…</p>
 <div id="kit">
 <script>
@@ -44,6 +69,7 @@ if (job) {
   document.write('<script src="https://www.cognitoforms.com/f/seamless.js" data-key="6GHEb3VQH0GQlLwIBJhVcg" data-form="' + job.form + '"><\/script>');
 } else {
   document.getElementById('menu').hidden = false;
+  document.getElementById('how').hidden = false;
 }
 </script>
 </div>
